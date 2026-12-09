@@ -355,7 +355,7 @@ def process_url(
     def report_progress(stream, chunk, bytes_remaining) -> None:
         on_progress(stream, chunk, bytes_remaining, progress_callback)
 
-    yt = YouTube(url, "WEB", on_progress_callback=report_progress)
+    yt = YouTube(url, "ANDROID_VR", on_progress_callback=report_progress)
     print(f"  Title: {yt.title}")
     LOGGER.info("Resolved video title: %s", yt.title)
 
@@ -418,6 +418,7 @@ def run_interactive(output_dir: Path) -> None:
         video_format = prompt_for_video_format() if choice in {"2", "3"} else "avi"
         print(f"\nStarting download for {len(urls)} video(s)...\n")
 
+        failures = 0
         for index, url in enumerate(urls, start=1):
             try:
                 print(f"[{index}/{len(urls)}]", end=" ")
@@ -431,10 +432,14 @@ def run_interactive(output_dir: Path) -> None:
                     video_format=video_format,
                 )
             except Exception as exc:
+                failures += 1
                 print_processing_error(url, exc)
                 LOGGER.exception("Failed to process URL: %s", url)
 
-        print("\nAll downloads complete!")
+        if failures:
+            print(f"\nFinished with {failures} failed URL(s). See the log for details.")
+        else:
+            print("\nAll downloads complete!")
         again = input("\nDownload more videos? (y/n): ").strip().lower()
         if again != "y":
             print("Goodbye!")
@@ -466,6 +471,7 @@ def run_cli(args: argparse.Namespace) -> int:
         mode_value = "3"
 
     print(f"\nStarting {mode} download for {len(urls)} URL(s)...")
+    failures = 0
     for index, url in enumerate(urls, start=1):
         try:
             print(f"[{index}/{len(urls)}]", end=" ")
@@ -479,8 +485,14 @@ def run_cli(args: argparse.Namespace) -> int:
                 video_format=args.video_format,
             )
         except Exception as exc:
+            failures += 1
             print_processing_error(url, exc)
             LOGGER.exception("Failed to process URL: %s", url)
+
+    if failures:
+        print(f"\nDownload run finished with {failures} failed URL(s). See the log for details.")
+        LOGGER.info("Download run completed with %s failed URL(s).", failures)
+        return 1
 
     print("\nAll downloads complete!")
     LOGGER.info("Download run completed.")
@@ -491,7 +503,14 @@ def print_processing_error(url: str, error: Exception) -> None:
     error_message = str(error)
     print(f"  Error processing {url}: {error_message}")
 
-    if "detected as a bot" in error_message.lower() or "po_token" in error_message.lower():
+    lowered_error = error_message.lower()
+    if "could not find match for multiple" in lowered_error:
+        print(
+            "  Hint: YouTube may have changed its player script. Update pytubefix "
+            "in the active virtual environment with 'python -m pip install --upgrade pytubefix', "
+            "then retry. If it still fails with the latest version, try again later."
+        )
+    elif "detected as a bot" in lowered_error or "po_token" in lowered_error:
         print(
             "  Hint: pytubefix uses the WEB client with automatic PO-token support. "
             "Update it with 'python -m pip install --upgrade pytubefix'. "
