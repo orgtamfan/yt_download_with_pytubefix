@@ -18,22 +18,32 @@ and video to a local folder.
 
 - Python 3.x
 - [ffmpeg](https://ffmpeg.org/) installed and available on your `PATH`
-- The `pytubefix` Python package
 - Tkinter for the desktop GUI (usually included with Python)
 
-Install `pytubefix`: 
+## Setup
 
-```bash
-python -m pip install pytubefix
-```
+After cloning the repository, create and activate a virtual environment, then
+install the Python dependencies from `requirements.txt`.
 
-If `python` is not recognized in Windows PowerShell, use the Python Launcher:
+On Windows PowerShell:
 
 ```powershell
-py -m pip install pytubefix
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-Check that ffmpeg is available by running `ffmpeg -version` in a terminal.
+On macOS or Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Activate the virtual environment each time you open a new terminal before
+running the application. Check that ffmpeg is available by running
+`ffmpeg -version` in a terminal.
 
 ## Graphical interface
 
@@ -104,6 +114,19 @@ python yt.py --mode avi --quality 720 --urls "https://youtu.be/abc123" --log-fil
 The application writes activity to `downloader.log` in the output folder. The
 log includes processed URLs, titles, download progress, skipped files, and
 conversion results or errors.
+
+The downloader uses pytubefix's `ANDROID_VR` client for direct audio and video
+streams, avoiding SABR refresh failures and the WEB player-script deciphering
+error `get_initial_function_name: could not find match for multiple`. If that
+error persists, activate `.venv` and update `pytubefix`:
+
+```bash
+python -m pip install --upgrade pytubefix
+```
+
+Then restart the application and retry. This error can occur when YouTube
+changes its player script; if the latest `pytubefix` still fails, try again
+later.
 
 If pytubefix reports that a request was detected as a bot, upgrade it:
 
