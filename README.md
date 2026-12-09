@@ -74,6 +74,19 @@ setting applies to video downloads. The default output folder is
 `D:/Lagu`. You can browse to another folder in the app. Downloads skip files
 that already exist unless **Replace files that already exist** is selected.
 
+## Web interface
+
+The web interface runs locally and saves files to the folder selected on the
+computer running it. Install the requirements, then run:
+
+```bash
+python web.py
+```
+
+Open `http://127.0.0.1:5000` in a browser. It supports multiple URLs,
+MP3/video/both modes, quality and format settings, overwrite control, and
+progress updates. Keep the terminal running while downloads are in progress.
+
 ## Command line
 
 Run the interactive terminal version:
