@@ -115,18 +115,19 @@ The application writes activity to `downloader.log` in the output folder. The
 log includes processed URLs, titles, download progress, skipped files, and
 conversion results or errors.
 
-The downloader uses pytubefix's `ANDROID_VR` client for direct audio and video
-streams, avoiding SABR refresh failures and the WEB player-script deciphering
-error `get_initial_function_name: could not find match for multiple`. If that
-error persists, activate `.venv` and update `pytubefix`:
+The downloader uses pytubefix's default client for direct audio and video
+streams. If YouTube rejects a stream request with HTTP 403, activate `.venv`
+and update `pytubefix`, then retry:
 
 ```bash
 python -m pip install --upgrade pytubefix
 ```
 
-Then restart the application and retry. This error can occur when YouTube
-changes its player script; if the latest `pytubefix` still fails, try again
-later.
+Restart the application and retry. YouTube can reject requests depending on
+the network or region, and successful access is not guaranteed. If the
+`get_initial_function_name: could not find match for multiple` player-script
+error occurs, it can indicate YouTube changed its player script; update
+`pytubefix` as above and try again later.
 
 If pytubefix reports that a request was detected as a bot, upgrade it:
 

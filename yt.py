@@ -355,7 +355,7 @@ def process_url(
     def report_progress(stream, chunk, bytes_remaining) -> None:
         on_progress(stream, chunk, bytes_remaining, progress_callback)
 
-    yt = YouTube(url, "ANDROID_VR", on_progress_callback=report_progress)
+    yt = YouTube(url, on_progress_callback=report_progress)
     print(f"  Title: {yt.title}")
     LOGGER.info("Resolved video title: %s", yt.title)
 
@@ -504,7 +504,13 @@ def print_processing_error(url: str, error: Exception) -> None:
     print(f"  Error processing {url}: {error_message}")
 
     lowered_error = error_message.lower()
-    if "could not find match for multiple" in lowered_error:
+    if "http error 403" in lowered_error:
+        print(
+            "  Hint: YouTube rejected the audio/video stream request. Update pytubefix "
+            "with 'python -m pip install --upgrade pytubefix' and retry later; "
+            "access can also vary by network or region."
+        )
+    elif "could not find match for multiple" in lowered_error:
         print(
             "  Hint: YouTube may have changed its player script. Update pytubefix "
             "in the active virtual environment with 'python -m pip install --upgrade pytubefix', "
