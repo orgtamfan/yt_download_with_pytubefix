@@ -57,12 +57,15 @@ def create_download():
     video_format = data.get("video_format", "mp4")
     if not urls:
         return jsonify(error="Enter at least one valid YouTube URL."), 400
-    if mode not in {"mp3", "video", "both"} or video_format not in {"avi", "mp4"}:
+    if mode not in {"mp3", "video", "both"}:
         return jsonify(error="Invalid download options."), 400
+    if mode in {"video", "both"} and video_format not in {"avi", "mp4"}:
+        return jsonify(error="Invalid video format."), 400
     try:
         quality = normalize_quality(str(data.get("quality", "480")))
         output_dir = Path(str(data.get("output_dir") or DEFAULT_OUTPUT_DIR)).expanduser()
-    except (TypeError, ValueError) as exc:
+        ensure_output_dir(output_dir)
+    except (OSError, TypeError, ValueError) as exc:
         return jsonify(error=str(exc)), 400
     job_id = str(uuid.uuid4())
     job = DownloadJob()

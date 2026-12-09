@@ -6,7 +6,7 @@
 </head>
 <body><main class="card"><p class="eyebrow">LOCAL WEB APP</p><h1>YouTube Downloader</h1><p class="intro">Download audio or video to the computer running this app.</p>
   <form id="download-form"><label for="urls">Video links</label><textarea id="urls" required placeholder="Paste one or more YouTube links"></textarea>
-  <div class="grid"><label>Download type<select id="mode"><option value="mp3">MP3 audio</option><option value="video">Video</option><option value="both">Both</option></select></label><label>Video format<select id="video_format"><option value="mp4">MP4</option><option value="avi">AVI</option></select></label><label>Quality<select id="quality"><option>360</option><option selected>480</option><option>720</option><option>1080</option><option>best</option></select></label></div>
+  <div class="grid"><label>Download type<select id="mode"><option value="mp3">MP3 audio</option><option value="video">Video</option><option value="both">Both</option></select></label><label id="video-format-field">Video format<select id="video_format"><option value="mp4">MP4</option><option value="avi">AVI</option></select></label><label>Quality<select id="quality"><option>360</option><option selected>480</option><option>720</option><option>1080</option><option>best</option></select></label></div>
   <label for="output_dir">Save to</label><input id="output_dir" value="{{ default_output_dir }}"><label class="check"><input id="overwrite" type="checkbox"> Replace existing files</label><button type="submit">Start download</button></form>
   <section id="result" hidden aria-live="polite"><div class="bar"><span></span></div><p id="message"></p><ul id="errors"></ul></section></main><script src="{{ url_for('static', filename='app.js') }}"></script></body>
 </html>
