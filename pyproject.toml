@@ -1,0 +1,30 @@
+[project]
+name = "yt-download-with-pytubefix"
+version = "0.2.0"
+description = "Desktop YouTube downloader built with Python, PySide6, and PyTubeFix."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "audioop-lts; python_version >= '3.13'",
+    "Flask",
+    "pytubefix",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
